@@ -95,13 +95,4 @@ void showChildWithParent(MLL L);                   // n
 void showParentOfChild(MLL L, adrChild C);         // o
 void showDetailRelasi(adrParent P, adrChild C, adrRelasi R);   // i (statistik)
 
-/* ===== Count (p, q, r) ===== */
-int  countRelasiParent(adrParent P);
-void showCountRelasiEveryParent(MLL L);            // p
-int  countRelasiChild(MLL L, adrChild C);          // q
-int  countChildTanpaRelasi(MLL L);                 // r
-
-/* ===== Edit (s) ===== */
-bool editRelasiChild(adrParent P, adrChild oldC, adrChild newC);
-
 #endif

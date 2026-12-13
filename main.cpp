@@ -28,7 +28,7 @@ int readInt(const string &label, int minVal, int maxVal = 1000000000) {
 
 /* ===================== MENU ===================== */
 void printMenu() {
-    cout << "\n=========== SISTEM PENGELOLAAN AKUN ONLINE (MLL TIPE A) ===========\n"
+    cout << "\n=========== SISTEM PENGELOLAAN AKUN ONLINE (MLL TIPE A) - BAGIAN 2 (80%) ===========\n"
          << "Parent = Game | Child = Email | Relasi = Akun\n"
          << "-------------------------------------------------------------------\n"
          << " 1. Insert element parent (Game)\n"
@@ -46,10 +46,6 @@ void printMenu() {
          << "13. Show setiap parent beserta child yang berelasi\n"
          << "14. Show setiap child beserta parent yang dimiliki\n"
          << "15. Show data parent yang berelasi dengan child tertentu\n"
-         << "16. Count relation dari setiap element parent\n"
-         << "17. Count relation yang dimiliki child tertentu\n"
-         << "18. Count element child yang tidak memiliki relasi\n"
-         << "19. Edit relasi / ganti child dari parent tertentu\n"
          << "20. Isi data contoh (untuk demo)\n"
          << " 0. Keluar\n"
          << "-------------------------------------------------------------------\n";
@@ -155,15 +151,13 @@ void aksiFindParent(MLL &L) {
     adrParent P = findParent(L, readStr("ID Game dicari: "));
     if (P == nullptr) { cout << "Game tidak ditemukan.\n"; return; }
     cout << "Ditemukan -> ID: " << P->info.idGame << ", Nama: " << P->info.namaGame
-         << ", Genre: " << P->info.genre
-         << ", jumlah akun: " << countRelasiParent(P) << "\n";
+         << ", Genre: " << P->info.genre << "\n";
 }
 
 void aksiFindChild(MLL &L) {
     adrChild C = findChild(L, readStr("Email dicari: "));
     if (C == nullptr) { cout << "Email tidak ditemukan.\n"; return; }
-    cout << "Ditemukan -> Email: " << C->info.alamatEmail << ", Provider: " << C->info.provider
-         << ", dipakai di " << countRelasiChild(L, C) << " game\n";
+    cout << "Ditemukan -> Email: " << C->info.alamatEmail << ", Provider: " << C->info.provider << "\n";
 }
 
 void aksiFindRelasi(MLL &L) {
@@ -187,34 +181,6 @@ void aksiShowParentOfChild(MLL &L) {
     adrChild C = findChild(L, readStr("Email: "));
     if (C == nullptr) { cout << "Email tidak ditemukan.\n"; return; }
     showParentOfChild(L, C);
-}
-
-void aksiCountRelasiChild(MLL &L) {
-    adrChild C = findChild(L, readStr("Email: "));
-    if (C == nullptr) { cout << "Email tidak ditemukan.\n"; return; }
-    cout << "Email " << C->info.alamatEmail << " memiliki "
-         << countRelasiChild(L, C) << " relasi.\n";
-}
-
-void aksiEditRelasi(MLL &L) {
-    adrParent P = findParent(L, readStr("ID Game          : "));
-    if (P == nullptr) { cout << "Game tidak ditemukan.\n"; return; }
-    adrChild oldC = findChild(L, readStr("Email lama (saat ini): "));
-    if (oldC == nullptr) { cout << "Email lama tidak ditemukan.\n"; return; }
-    if (findRelasi(P, oldC) == nullptr) {
-        cout << "Game ini tidak punya akun dengan email tersebut.\n";
-        return;
-    }
-    adrChild newC = findChild(L, readStr("Email baru         : "));
-    if (newC == nullptr) { cout << "Email baru tidak ditemukan di list child.\n"; return; }
-    if (oldC == newC) { cout << "Email baru sama dengan email lama.\n"; return; }
-    if (findRelasi(P, newC) != nullptr) {
-        cout << "Gagal: email baru sudah punya akun di game ini.\n";
-        return;
-    }
-    cout << (editRelasiChild(P, oldC, newC)
-        ? "Child pada relasi berhasil diganti (statistik akun tetap).\n"
-        : "Gagal mengganti child.\n");
 }
 
 /* ===================== DATA CONTOH ===================== */
@@ -256,7 +222,7 @@ int main() {
     int pilih;
     do {
         printMenu();
-        pilih = readInt("Pilih menu (0-20): ", 0, 20);
+        pilih = readInt("Pilih menu: ", 0, 20);
         cout << "\n";
         switch (pilih) {
             case 1:  aksiInsertParent(L); break;
@@ -274,12 +240,9 @@ int main() {
             case 13: showParentWithChild(L); break;
             case 14: showChildWithParent(L); break;
             case 15: aksiShowParentOfChild(L); break;
-            case 16: showCountRelasiEveryParent(L); break;
-            case 17: aksiCountRelasiChild(L); break;
-            case 18: cout << "Jumlah child tanpa relasi: " << countChildTanpaRelasi(L) << "\n"; break;
-            case 19: aksiEditRelasi(L); break;
             case 20: isiDataContoh(L); break;
             case 0:  cout << "Terima kasih. Program selesai.\n"; break;
+            default: cout << "Menu ini belum tersedia pada bagian 2 (80%).\n"; break;
         }
     } while (pilih != 0);
     return 0;
