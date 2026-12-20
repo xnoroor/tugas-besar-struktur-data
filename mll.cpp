@@ -305,3 +305,43 @@ void showDetailRelasi(adrParent P, adrChild C, adrRelasi R) {
          << "\nTotal karakter: " << R->info.totalKarakter << "\n";
 }
 
+/* ===================== COUNT ===================== */
+int countRelasiParent(adrParent P) {
+    int n = 0;
+    for (adrRelasi r = P->firstRelasi; r != nullptr; r = r->next) n++;
+    return n;
+}
+
+void showCountRelasiEveryParent(MLL L) {
+    if (L.firstParent == nullptr) { cout << "List parent (Game) kosong.\n"; return; }
+    for (adrParent p = L.firstParent; p != nullptr; p = p->next) {
+        printParent(p);
+        cout << " -> " << countRelasiParent(p) << " relasi\n";
+    }
+}
+
+int countRelasiChild(MLL L, adrChild C) {
+    int n = 0;
+    for (adrParent p = L.firstParent; p != nullptr; p = p->next)
+        if (findRelasi(p, C) != nullptr) n++;
+    return n;
+}
+
+int countChildTanpaRelasi(MLL L) {
+    int n = 0;
+    for (adrChild c = L.firstChild; c != nullptr; c = c->next)
+        if (countRelasiChild(L, c) == 0) n++;
+    return n;
+}
+
+/* ===================== EDIT ===================== */
+// Ganti child pada relasi milik parent P. Statistik akun ikut terbawa.
+bool editRelasiChild(adrParent P, adrChild oldC, adrChild newC) {
+    if (P == nullptr || oldC == nullptr || newC == nullptr) return false;
+    if (oldC == newC) return false;
+    adrRelasi r = findRelasi(P, oldC);
+    if (r == nullptr) return false;
+    if (findRelasi(P, newC) != nullptr) return false;   // pasangan baru sudah punya akun
+    r->child = newC;
+    return true;
+}
